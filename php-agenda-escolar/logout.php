@@ -1,16 +1,15 @@
 <?php
 /**
- * logout.php — Cierre de sesión
+ * logout.php - Cierre de sesion
  */
+header('Content-Type: text/html; charset=UTF-8');
 session_start();
 
-// Destruir todos los datos de sesión
 $_SESSION = [];
 if (ini_get('session.use_cookies')) {
     $params = session_get_cookie_params();
     setcookie(
-        session_name(),
-        '',
+        session_name(), '',
         time() - 42000,
         $params['path'],
         $params['domain'],
